@@ -1,7 +1,7 @@
-data "aws_vpc" "default" {
-  default = true
-}
+# // Module for Provisioning EC2 Instances
 
-data "aws_subnet_ids" "default" {
-  vpc_id = data.aws_vpc.default.id
+module "s3_bucket" {
+  source      = "./modules/s3"
+  bucket_name = var.bucket_name
+  tags        = var.tags
 }
